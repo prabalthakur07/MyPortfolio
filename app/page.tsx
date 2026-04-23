@@ -1,65 +1,176 @@
-import Image from "next/image";
+"use client";
+
+import { motion } from "framer-motion";
+import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 80 },
+  show: (i: number = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { delay: i * 0.12, duration: 0.8 },
+  }),
+};
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <main className="bg-gradient-to-b from-[#070707] to-[#111] text-white min-h-screen overflow-x-hidden">
+
+      {/* Glow */}
+      <div className="fixed inset-0 -z-10">
+        <div className="absolute w-[600px] h-[600px] bg-purple-500/20 blur-[140px] top-[-150px] left-[-150px]" />
+        <div className="absolute w-[500px] h-[500px] bg-blue-400/20 blur-[140px] bottom-[-150px] right-[-150px]" />
+      </div>
+
+      {/* Navbar */}
+      <div className="fixed w-full flex justify-between px-10 py-4 bg-black/30 backdrop-blur border-b border-white/10 z-50">
+        <h1 className="text-xl font-bold bg-gradient-to-r from-purple-400 to-blue-400 text-transparent bg-clip-text">
+          Prabal.dev
+        </h1>
+        <div className="flex gap-6 text-sm">
+          <a href="#projects">Projects</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+
+      {/* HERO */}
+      <section className="min-h-screen flex flex-col md:flex-row items-center justify-between px-10 pt-20">
+
+        {/* LEFT */}
+        <div className="max-w-xl">
+          <motion.h1
+            variants={fadeUp}
+            initial="hidden"
+            animate="show"
+            className="text-5xl font-bold leading-tight"
+          >
+            Hi, I'm <span className="text-purple-400">Prabal</span> 👋
+          </motion.h1>
+
+          <motion.p
+            variants={fadeUp}
+            custom={1}
+            initial="hidden"
+            animate="show"
+            className="mt-4 text-gray-300"
+          >
+            I build modern web apps, solve real-world problems and love creating smooth UI experiences.
+          </motion.p>
+
+          <motion.div
+            variants={fadeUp}
+            custom={2}
+            initial="hidden"
+            animate="show"
+            className="mt-6 flex gap-4"
+          >
+            <a href="#projects" className="bg-white text-black px-6 py-2 rounded-lg hover:scale-105 transition">
+              View Work
+            </a>
+            <a href="#contact" className="border px-6 py-2 rounded-lg hover:bg-white hover:text-black transition">
+              Contact
+            </a>
+          </motion.div>
+        </div>
+
+        {/* RIGHT IMAGE (better full dev illustration) */}
+        <motion.img
+          src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png"
+          className="w-80 mt-10 md:mt-0 drop-shadow-2xl"
+          animate={{ y: [0, -20, 0] }}
+          transition={{ repeat: Infinity, duration: 4 }}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+      </section>
+
+      {/* PROJECTS */}
+      <section id="projects" className="py-24 px-6 text-center">
+        <h2 className="text-3xl font-bold mb-12">Projects</h2>
+
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+
+          {[
+            {
+              title: "TravelConnect",
+              desc: "Tourists connect with local guides and book trips easily",
+              img: "https://images.unsplash.com/photo-1501785888041-af3ef285b470"
+            },
+            {
+              title: "Smart Waste Tracker",
+              desc: "Tracks waste collection efficiency with smart dashboards",
+              img: "https://images.unsplash.com/photo-1581578731548-c64695cc6952"
+            },
+            {
+              title: "AI Study Planner",
+              desc: "Auto generates study schedule based on syllabus & exams",
+              img: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f"
+            },
+            {
+              title: "Local Help Finder",
+              desc: "Find nearby services like electricians instantly",
+              img: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d"
+            },
+            {
+              title: "Portfolio Pro",
+              desc: "Animated personal portfolio with modern UI",
+              img: "https://images.unsplash.com/photo-1498050108023-c5249f4df085"
+            },
+            {
+              title: "Food Waste Reducer 🍱",
+              desc: "Connects restaurants with NGOs to reduce food wastage",
+              img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836"
+            },
+          ].map((p, i) => (
+            <motion.div
+              key={i}
+              variants={fadeUp}
+              custom={i}
+              initial="hidden"
+              whileInView="show"
+              whileHover={{ scale: 1.06 }}
+              className="overflow-hidden rounded-xl border border-white/10 bg-white/5 backdrop-blur hover:shadow-xl transition"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              <img src={p.img} className="w-full h-44 object-cover" />
+              <div className="p-4">
+                <h3 className="text-xl font-bold">{p.title}</h3>
+                <p className="text-gray-300 mt-2">{p.desc}</p>
+              </div>
+            </motion.div>
+          ))}
+
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* ABOUT */}
+      <section id="about" className="py-24 text-center px-6">
+        <motion.h2 variants={fadeUp} initial="hidden" whileInView="show" className="text-3xl font-bold mb-6">
+          About Me
+        </motion.h2>
+
+        <motion.p
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="show"
+          className="text-gray-300 max-w-3xl mx-auto leading-7"
+        >
+          I'm a passionate CSE student who loves building scalable and real-world problem solving applications.
+          Currently focusing on DSA, React and backend development.
+        </motion.p>
+      </section>
+
+      {/* CONTACT */}
+      <section id="contact" className="py-24 text-center">
+        <h2 className="text-3xl font-bold mb-6">Contact</h2>
+
+        <div className="flex justify-center gap-6 text-2xl">
+          <a href="#"><FaGithub /></a>
+          <a href="#"><FaLinkedin /></a>
+          <a href="mailto:singhprabal328@gmail.com"><FaEnvelope /></a>
         </div>
-      </main>
-    </div>
+
+        <p className="mt-4 text-gray-300">singhprabal328@gmail.com</p>
+      </section>
+
+    </main>
   );
 }
